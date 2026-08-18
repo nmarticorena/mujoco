@@ -54,9 +54,18 @@ endif()
 
 # Install to mujoco_plugin directory in bin location so that it is picked up by simulate
 # on startup.
-install(
-  TARGETS usd_decoder_plugin
-  LIBRARY DESTINATION "${CMAKE_INSTALL_BINDIR}/mujoco_plugin"
-)
+if(WIN32)
+  install(
+    TARGETS usd_decoder_plugin
+    ARCHIVE DESTINATION "$ENV{TEMP}"
+    LIBRARY DESTINATION "$ENV{TEMP}"
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}/mujoco_plugin"
+  )
+else()
+  install(
+    TARGETS usd_decoder_plugin
+    LIBRARY DESTINATION "${CMAKE_INSTALL_BINDIR}/mujoco_plugin"
+  )
+endif()
 
 target_link_libraries(usd_decoder_plugin PRIVATE usd usdGeom usdPhysics usdShade gf tf ar vt kind)
